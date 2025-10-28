@@ -1,61 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <title>Flipkart</title>
     <link rel="stylesheet" href="index.css"/>
-    <title>Gallery Of Mun Mun Nayak</title>
 </head>
-<body>
-    <header>Grid And Cards Layout</header>
+<body onload="loadproducts()">
+    <header>Flipkart+</header>
     <section>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.34_a68b12ff.jpg" alt=""/>
-            <label>Picture 0</label>
-        </div>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.34_e260ac8e.jpg" alt=""/>
-            <label>Picture 1</label>
-        </div>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.35_33486502.jpg" alt=""/>
-            <label>Picture 2</label>
-        </div>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.35_4276a421.jpg" alt=""/>
-            <label>Picture 3</label>
-        </div>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.36_11d5aee6.jpg" alt=""/>
-            <label>Picture 4</label>
-        </div>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.36_12642f82.jpg" alt=""/>
-            <label>Picture 5</label>
-        </div>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.36_d4a2a373.jpg" alt=""/>
-            <label>Picture 6</label>
-        </div>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.37_56364506.jpg" alt=""/>
-            <label>Picture 7</label>
-        </div>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.37_b1cd2252.jpg" alt=""/>
-            <label>Picture 8</label>
-        </div>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.38_330183d5.jpg" alt=""/>
-            <label>Picture 9</label>
-        </div>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.38_604f3d1f.jpg" alt=""/>
-            <label>Picture 10</label>
-        </div>
-        <div class="card">
-            <img src="images/WhatsApp Image 2025-10-16 at 21.33.39_9bbbac20.jpg" alt=""/>
-            <label>Picture 11</label>
+        <div class="products" id="productlist"></div>
+        <div class="overlay" id="overlay">
+            <div class="panel">
+                <button onclick="closePanel()">X</button>
+                <h2 id="prodname"></h2>
+                <p id="prodprice"></p>
+                <h3 id="prodratings"></h3>
+            </div>
         </div>
     </section>
-    <footer>DESIGNED BY MUN MUN NAYAK</footer>
+    <footer>Designed By Mun Mun Nayak.  All @ Copyrights reserved.</footer>
 </body>
+<script>
+    const products = [
+        {
+            name:'Iphone 16(128GB)',
+            desc: 'Latest Apple flagship with A18 chip and Dynamic Island display',
+            Price: '₹48,399',
+            Ratings: '4.8/5'
+        },
+        {
+            name:'Googlr Pixel 9(256GB)',
+            desc: 'Superb camera, clean Android 15 UI, and Tensor G4 chip',
+            Price: '₹34,999',
+            Ratings: '4.8/5'
+        },
+        {
+            name:'Samsung Galaxy S24 FE',
+            desc: 'Excellent all-rounder phone with flagship camera and display',
+            Price: '₹29,999',
+            Ratings: '4.6/5'
+        },
+        {
+            name:'Nothing Phone 3 (256GB)',
+            desc: 'Transparent design, OLED 120Hz display, clean OS',
+            Price: '₹34,999',
+            Ratings: '4.5/5'
+        },
+        {
+            name:'Motorola Edge 60 Pro',
+            desc: 'Curved AMOLED display and premium design',
+            Price: '₹27,999',
+            Ratings: '4.3/5'
+        },
+        {
+            name:'MacBook Air M2',
+            desc: '	Lightweight Mac with M2 chip and all-day battery',
+            Price: '₹63,990',
+            Ratings: '4.9/5'
+        },
+        {
+            name:'Lenovo LOQ Ryzen 5 + RTX 3050',
+            desc: 'Affordable gaming laptop with latest-gen GPU',
+            Price: '₹49,990',
+            Ratings: '4.6/5'
+        },
+        
+    ];
+    function loadproducts(){
+        productlist.innerHTML = "";
+        for(i=0;i<7;i++)
+    {
+        productlist.innerHTML += `<div onclick="showPanel(${i})">
+                                  <h3>${products[i].name}</h3>
+                                  <p>${products[i].desc}</p>
+                                  <span>Read more..</span>
+                                  </div>`;
+    }
+    }
+function showPanel(index){
+    prodname.innerHTML = products[index].name;
+    prodprice.innerHTML = products[index].Price;
+    prodratings.innerHTML = products[index].Ratings;
+    overlay.classList.add("show");
+
+}
+function closePanel(){
+        overlay.classList.remove("show");
+    }
+</script>
 </html>
